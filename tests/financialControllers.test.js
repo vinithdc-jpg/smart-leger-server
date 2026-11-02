@@ -103,6 +103,38 @@ test("invalid paymentStatus filters return 400 before database access", async ()
   assert.equal(queries, 0);
 });
 
+test("transaction listing returns the requested ten-record page", async () => {
+  const calls = [];
+  pool.query = async (sql, values) => {
+    calls.push({ sql: String(sql), values });
+    if (String(sql).startsWith("SELECT COUNT(*)")) {
+      return { rows: [{ count: 25 }] };
+    }
+    return {
+      rows: Array.from({ length: 10 }, (_, index) =>
+        transactionRow({ id: `txn_${index}` }),
+      ),
+    };
+  };
+  const res = response();
+
+  await getTransactions(
+    {
+      query: { memberId: "mem_012", page: "2", limit: "10" },
+      user: { role: "staff", clubId: "club-1" },
+    },
+    res,
+  );
+
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.payload.page, 2);
+  assert.equal(res.payload.limit, 10);
+  assert.equal(res.payload.count, 25);
+  assert.equal(res.payload.totalPages, 3);
+  assert.equal(res.payload.transactions.length, 10);
+  assert.deepEqual(calls[1].values, ["club-1", "mem_012", 10, 10]);
+});
+
 test("invalid financial update amounts are rejected without a connection", async () => {
   let connections = 0;
   pool.connect = async () => {

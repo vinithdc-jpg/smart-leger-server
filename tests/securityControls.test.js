@@ -181,5 +181,6 @@ test("super-admin login keeps the JWT in its HttpOnly cookie only", async () => 
   assert.equal(cookie.options.httpOnly, true);
   assert.equal(typeof cookie.value, "string");
   assert.equal(Object.hasOwn(responseBody, "token"), false);
+  assert.equal(JSON.stringify(responseBody).includes(cookie.value), false);
   assert.deepEqual(Object.keys(responseBody), ["success", "message", "admin"]);
 });

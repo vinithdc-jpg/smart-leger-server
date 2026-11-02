@@ -175,6 +175,11 @@ function buildFilters(req) {
       club_id ILIKE ${searchParam}
       OR payment_status ILIKE ${searchParam}
       OR payment_method ILIKE ${searchParam}
+      OR COALESCE(slip_no, '') ILIKE ${searchParam}
+      OR COALESCE(invoice_no, '') ILIKE ${searchParam}
+      OR COALESCE(debit_amount, 0)::text ILIKE ${searchParam}
+      OR COALESCE(received_amount, 0)::text ILIKE ${searchParam}
+      OR COALESCE(balance_amount, 0)::text ILIKE ${searchParam}
       OR TO_CHAR(amount_taken_date AT TIME ZONE 'Asia/Kolkata', 'YYYY-MM-DD HH24:MI:SS') ILIKE ${searchParam}
       OR EXISTS (
         SELECT 1 FROM clubs c

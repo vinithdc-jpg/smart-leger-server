@@ -183,35 +183,6 @@ const getMemberSummary = async (req, res) => {
 
     const summary = summaryResult.rows[0];
 
-    const transactionsResult = await pool.query(
-      `
-      SELECT
-        id,
-        created_date,
-        updated_date,
-        amount_taken_date,
-        slip_no,
-        invoice_no,
-        debit_amount,
-        received_amount,
-        balance_amount,
-        payment_status,
-        payment_method,
-        amount_excluding_gst,
-        cgst_amount,
-        sgst_amount,
-        total_gst_amount,
-        total_amount_with_gst,
-        types,
-        remarks
-      FROM transaction_history
-      WHERE member_id = $1
-      ${isSuperAdmin ? "" : "AND club_id = $2"}
-      ORDER BY amount_taken_date DESC, created_date DESC
-      `,
-      isSuperAdmin ? [member.id] : [member.id, clubId],
-    );
-
     // 4. Return response
     return res.status(200).json({
       success: true,
@@ -235,7 +206,6 @@ const getMemberSummary = async (req, res) => {
           balanceAmount: summary.balance_amount,
         },
 
-        transactions: transactionsResult.rows,
       },
     });
   } catch (error) {
