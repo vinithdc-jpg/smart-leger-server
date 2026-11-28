@@ -93,11 +93,7 @@ function normalizeTransactionDate(value) {
     return `${date}T00:00:00+05:30`;
   }
 
-  if (
-    Number(hour) > 23 ||
-    Number(minute) > 59 ||
-    Number(second) > 59
-  ) {
+  if (Number(hour) > 23 || Number(minute) > 59 || Number(second) > 59) {
     return null;
   }
 
@@ -322,8 +318,7 @@ const createTransaction = async (req, res) => {
     if (!transactionDate) {
       return res.status(400).json({
         success: false,
-        message:
-          "date must be a valid YYYY-MM-DD date or ISO-8601 date-time",
+        message: "date must be a valid YYYY-MM-DD date or ISO-8601 date-time",
       });
     }
 
@@ -340,10 +335,7 @@ const createTransaction = async (req, res) => {
         : validateFinancialAmount(receivedAmount, "receivedAmount", {
             allowZero: true,
           });
-    if (
-      paymentStatus &&
-      !statuses.has(String(paymentStatus).toLowerCase())
-    ) {
+    if (paymentStatus && !statuses.has(String(paymentStatus).toLowerCase())) {
       throw new RequestError("Invalid paymentStatus");
     }
 
@@ -461,8 +453,7 @@ const createTransaction = async (req, res) => {
         WHERE id ~ '^txn_[0-9]+$'
         `,
       );
-      const transactionId =
-        `txn_${String(transactionNumberResult.rows[0].next_number).padStart(3, "0")}`;
+      const transactionId = `txn_${String(transactionNumberResult.rows[0].next_number).padStart(3, "0")}`;
 
       const result = await client.query(
         `
@@ -656,11 +647,13 @@ const updateTransaction = async (req, res) => {
         const gstRate = await getCurrentGstRate();
         cgstAmount =
           gstRate > 0
-            ? Math.round(((amountExcludingGst * (gstRate / 2)) / 100) * 100) / 100
+            ? Math.round(((amountExcludingGst * (gstRate / 2)) / 100) * 100) /
+              100
             : 0;
         sgstAmount =
           gstRate > 0
-            ? Math.round(((amountExcludingGst * (gstRate / 2)) / 100) * 100) / 100
+            ? Math.round(((amountExcludingGst * (gstRate / 2)) / 100) * 100) /
+              100
             : 0;
         totalGstAmount = Math.round((cgstAmount + sgstAmount) * 100) / 100;
         totalAmountWithGst =
@@ -821,12 +814,10 @@ const updateTransaction = async (req, res) => {
     });
   } catch (error) {
     console.error("Update transaction error:", error);
-    return res
-      .status(error.status || 500)
-      .json({
-        success: false,
-        message: error.status ? error.message : "Failed to update transaction",
-      });
+    return res.status(error.status || 500).json({
+      success: false,
+      message: error.status ? error.message : "Failed to update transaction",
+    });
   }
 };
 
@@ -875,12 +866,10 @@ const deleteTransaction = async (req, res) => {
     });
   } catch (error) {
     console.error("Delete transaction error:", error);
-    return res
-      .status(error.status || 500)
-      .json({
-        success: false,
-        message: error.status ? error.message : "Failed to delete transaction",
-      });
+    return res.status(error.status || 500).json({
+      success: false,
+      message: error.status ? error.message : "Failed to delete transaction",
+    });
   }
 };
 

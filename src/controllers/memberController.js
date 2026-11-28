@@ -109,7 +109,9 @@ const getMember = async (req, res) => {
     const queryText = isSuperAdmin
       ? `SELECT ${memberColumns} FROM members WHERE (id = $1 OR member_id = $1)`
       : `SELECT ${memberColumns} FROM members WHERE (id = $1 OR member_id = $1) AND club_id = $2`;
-    const params = isSuperAdmin ? [req.params.memberId] : [req.params.memberId, req.user.clubId];
+    const params = isSuperAdmin
+      ? [req.params.memberId]
+      : [req.params.memberId, req.user.clubId];
 
     const result = await pool.query(queryText, params);
     if (result.rows.length === 0)
@@ -205,7 +207,6 @@ const getMemberSummary = async (req, res) => {
           receivedAmount: summary.received_amount,
           balanceAmount: summary.balance_amount,
         },
-
       },
     });
   } catch (error) {
@@ -349,7 +350,6 @@ const createMember = async (req, res) => {
     });
   }
 };
-
 
 const updateMember = async (req, res) => {
   const fields = {

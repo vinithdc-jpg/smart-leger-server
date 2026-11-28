@@ -1,26 +1,10 @@
-// const { Pool } = require("pg");
-// require("dotenv").config();
-
-// const pool = new Pool({
-//   connectionString: process.env.DATABASE_URL,
-// });
-
-// pool.on("connect", () => {
-//   console.log("PostgreSQL connected");
-// });
-
-// pool.on("error", (error) => {
-//   console.error("Unexpected PostgreSQL error:", error);
-// });
-
-// module.exports = pool;
-
 const { Pool } = require("pg");
 
 const databaseSslEnabled =
   process.env.DATABASE_SSL === "true" ||
   (process.env.DATABASE_SSL !== "false" &&
-    (process.env.NODE_ENV === "production" || Boolean(process.env.DATABASE_SSL_CA)));
+    (process.env.NODE_ENV === "production" ||
+      Boolean(process.env.DATABASE_SSL_CA)));
 
 const databaseSsl = databaseSslEnabled
   ? {

@@ -1,6 +1,6 @@
-const pool = require('../config/db');
+const pool = require("../config/db");
 const bcrypt = require("bcryptjs");
-const generateToken = require('../utils/generatetoken');
+const generateToken = require("../utils/generatetoken");
 
 // LOGIN
 const login = async (req, res) => {

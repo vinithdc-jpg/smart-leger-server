@@ -38,7 +38,10 @@ const superAdminLogin = async (req, res) => {
     const admin = result.rows[0];
 
     // Compare password with hashed password
-    const passwordMatch = await bcrypt.compare(String(password), admin.password);
+    const passwordMatch = await bcrypt.compare(
+      String(password),
+      admin.password,
+    );
 
     if (!passwordMatch) {
       return res.status(401).json({
